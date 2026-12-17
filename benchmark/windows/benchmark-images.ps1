@@ -14,7 +14,9 @@ param(
     [ValidateRange(0, 13)]
     [int]$Psm = 3,
     [string]$CsvPath = "",
-    [string]$TessdataDirectory = ""
+    [string]$TessdataDirectory = "",
+    [ValidateRange(1, 64)]
+    [int]$ThreadLimit = 1
 )
 
 $ErrorActionPreference = "Stop"
@@ -53,7 +55,8 @@ try {
     }
 
     Write-Host "Tesseract benchmark"
-    Write-Host "Language: $Language | OEM: $Oem | PSM: $Psm"
+    $env:OMP_THREAD_LIMIT = "$ThreadLimit"
+    Write-Host "Language: $Language | OEM: $Oem | PSM: $Psm | OMP thread limit: $ThreadLimit"
     Write-Host "Images: $($files.Count)"
     Write-Host "Output: $OutputDirectory"
 
