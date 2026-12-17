@@ -5,11 +5,13 @@ on:
     paths:
       - cmake/**
       - '**/CMakeLists.txt'
+      - .github/workflows/cmake-win64.yml
   pull_request:
     types: [opened, reopened, synchronize]
     paths:
       - cmake/**
       - '**/CMakeLists.txt'
+      - .github/workflows/cmake-win64.yml
   schedule:
     - cron: 0 5 * * *
   workflow_dispatch:
@@ -129,8 +131,9 @@ jobs:
       - name: Display Tesseract Version and Test Command Line Usage
         shell: cmd
         run: |
-          curl -sSL https://github.com/tesseract-ocr/tessdata/raw/main/eng.traineddata --output ${{env.ILOC}}/share/tessdata/eng.traineddata
-          curl -sSL https://github.com/tesseract-ocr/tessdata/raw/main/osd.traineddata --output ${{env.ILOC}}/share/tessdata/osd.traineddata
+          curl -fLsS https://github.com/tesseract-ocr/tessdata/raw/main/eng.traineddata --output ${{env.ILOC}}/share/tessdata/eng.traineddata
+          curl -fLsS https://github.com/tesseract-ocr/tessdata/raw/main/osd.traineddata --output ${{env.ILOC}}/share/tessdata/osd.traineddata
+          curl -fLsS https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/ron.traineddata --output ${{env.ILOC}}/share/tessdata/ron.traineddata
           echo "Setting TESSDATA_PREFIX..."
           set TESSDATA_PREFIX=${{env.ILOC}}/share/tessdata
           echo "Setting PATH..."
@@ -139,5 +142,8 @@ jobs:
           tesseract -v
           echo "Checking installed langs"
           tesseract --list-langs
-          echo "Checking OCR process"
-          tesseract test/testing/phototest.tif -
+          echo "Checking OCR process (English)"
+          tesseract test/testing/phototest.tif - -l eng --oem 1
+          echo "Checking Romanian language model initialization and OCR"
+          tesseract test/testing/phototest.tif - -l ron --oem 1
+          if errorlevel 1 exit /b 1
