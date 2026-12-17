@@ -17,10 +17,10 @@ This script measures Tesseract OCR time on a fixed folder of images and saves on
   -TesseractPath .\build\bin\tesseract.exe `
   -TessdataDirectory .\tessdata `
   -OutputDirectory .\benchmark-results\run-01 `
-  -Language ron -Oem 1 -Psm 3
+  -Language ron -Oem 1 -Psm 3 -ThreadLimit 1
 ```
 
-The script writes OCR text files and `benchmark-results.csv` in the output directory. It reports elapsed OCR time, output size, exit code, and images per minute.
+The script writes OCR text files and `benchmark-results.csv` in the output directory. It reports elapsed OCR time, output size, exit code, and images per minute. `-ThreadLimit` controls `OMP_THREAD_LIMIT`; compare values such as 1, 2, and 4 only when the build has OpenMP support.
 
 ## Comparison rules
 
