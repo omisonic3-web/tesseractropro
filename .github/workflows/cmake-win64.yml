@@ -4,12 +4,22 @@ on:
   push:
     paths:
       - cmake/**
+      - src/**
+      - include/**
+      - test/**
+      - unittest/**
+      - tessdata/**
       - '**/CMakeLists.txt'
       - .github/workflows/cmake-win64.yml
   pull_request:
     types: [opened, reopened, synchronize]
     paths:
       - cmake/**
+      - src/**
+      - include/**
+      - test/**
+      - unittest/**
+      - tessdata/**
       - '**/CMakeLists.txt'
       - .github/workflows/cmake-win64.yml
   schedule:
